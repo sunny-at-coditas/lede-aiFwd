@@ -9,7 +9,8 @@ interface Props {
 }
 
 export function FeedPage({ onOpenAddSources }: Props) {
-  const { selectedArticleId } = useUiStore();
+  const { selectedArticleId, viewMode } = useUiStore();
+  const resolvedViewMode = viewMode ?? 'card';
   useUnreadTitle();
 
   return (
@@ -17,7 +18,7 @@ export function FeedPage({ onOpenAddSources }: Props) {
       <Sidebar onOpenAddSources={onOpenAddSources} />
       <div className="flex min-w-0 flex-1 overflow-hidden">
         <div className={`${selectedArticleId ? 'hidden' : 'flex flex-1'} min-w-0 flex-col border-r border-border`}>
-          <ArticleList />
+          <ArticleList viewMode={resolvedViewMode} />
         </div>
         {selectedArticleId && <ArticleReader />}
       </div>

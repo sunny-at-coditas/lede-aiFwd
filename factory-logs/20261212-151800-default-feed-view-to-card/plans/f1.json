@@ -1,0 +1,54 @@
+{
+  "summary": "Frontend-only change to default the feed view to Card when no saved viewMode preference exists. Update the existing UI store fallback and the FeedPage fallback/selector consumption without changing persistence, API, backend, database schema, or adding new storage. Saved 'list' and 'magazine' preferences continue to select their existing layouts.",
+  "acceptance_criteria": [
+    "With no saved viewMode preference, rendering FeedPage sets the feed view mode to 'card', marks the Card option in the existing view selector as active, and renders article entries with ArticleCard.",
+    "With saved viewMode 'list', rendering FeedPage after a remount keeps the List option active and renders article entries with ArticleListItem instead of ArticleCard.",
+    "With saved viewMode 'magazine', rendering FeedPage after a remount keeps the Magazine option active and renders article entries with ArticleMagazineItem instead of ArticleCard.",
+    "Starting from default Card view, selecting List sets the active selector to List and renders ArticleListItem; selecting Magazine sets the active selector to Magazine and renders ArticleMagazineItem; selecting Card returns the active selector to Card and renders ArticleCard.",
+    "After selecting List or Magazine from the default Card view and remounting FeedPage, the selected view remains active and the same article layout is rendered."
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "description": "In packages/frontend/src/stores/ui.store.ts, change the initial/default viewMode state used when no saved preference exists to 'card'. Keep the existing viewMode name, setter, persist middleware, storage behavior, and any saved 'list' or 'magazine' preference unchanged. The allowed values remain 'card', 'list', and 'magazine'.",
+      "files": [
+        "packages/frontend/src/stores/ui.store.ts"
+      ]
+    },
+    {
+      "id": "t2",
+      "description": "In packages/frontend/src/pages/FeedPage.tsx, make the feed view fallback resolve to 'card' when no viewMode value is available from the existing UI store. Keep the existing selector behavior for Card, List, and Magazine, and keep rendering ArticleCard for 'card', ArticleListItem for 'list' (including via ArticleList as currently structured), and ArticleMagazineItem for 'magazine'. Do not add new persistence.",
+      "files": [
+        "packages/frontend/src/pages/FeedPage.tsx"
+      ]
+    }
+  ],
+  "test_plan": [
+    "Verify that with an empty persisted UI state, FeedPage renders in 'card' mode, the Card selector option is active, and article entries use ArticleCard.",
+    "Verify that a persisted viewMode of 'list' survives a FeedPage remount, keeps the List selector active, and renders article entries with ArticleListItem rather than ArticleCard.",
+    "Verify that a persisted viewMode of 'magazine' survives a FeedPage remount, keeps the Magazine selector active, and renders article entries with ArticleMagazineItem rather than ArticleCard.",
+    "Verify selecting List, Magazine, and Card updates the active selector and switches article rendering between ArticleListItem, ArticleMagazineItem, and ArticleCard.",
+    "Verify selecting List or Magazine from the default Card view persists the choice and remains active after remounting FeedPage."
+  ],
+  "assumptions": [
+    "The existing ui.store.ts already exposes the persisted viewMode preference and its setter; only the fallback/default value changes.",
+    "The existing FeedPage.tsx already consumes viewMode and renders the existing Card, List, and Magazine selector options and article layouts; the fallback is the only behavior needed there.",
+    "Saved 'list' and 'magazine' values already persist correctly and must remain untouched.",
+    "No backend, API, database schema, or new persistence changes are required."
+  ],
+  "contract": [
+    "packages/frontend/src/pages/FeedPage.tsx",
+    "packages/frontend/src/stores/ui.store.ts",
+    "packages/frontend/src/components/articles/ArticleCard.tsx",
+    "packages/frontend/src/components/articles/ArticleList.tsx",
+    "packages/frontend/src/components/articles/ArticleListItem.tsx",
+    "packages/frontend/src/components/articles/ArticleMagazineItem.tsx",
+    "viewMode",
+    "'card'",
+    "'list'",
+    "'magazine'",
+    "Card",
+    "List",
+    "Magazine"
+  ]
+}

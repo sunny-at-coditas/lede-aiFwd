@@ -1,0 +1,39 @@
+{
+  "summary": "Change the frontend feed default from List to Card while preserving any saved List or Magazine preference and keeping the existing selector behavior.",
+  "features": [
+    {
+      "id": "f1",
+      "title": "Default feed view to Card",
+      "description": "Change the frontend feed view fallback in packages/frontend/src/pages/FeedPage.tsx and the existing view preference state in packages/frontend/src/stores/ui.store.ts so that, when no saved viewMode preference exists, the feed uses Card. Keep the existing persistence and selector behavior for saved List and Magazine preferences. This is a frontend-only change: do not change the API, database schema, backend behavior, or add new persistence.",
+      "acceptance_criteria": [
+        "With no saved viewMode preference, rendering FeedPage sets the feed view mode to 'card', marks the Card option in the existing view selector as active, and renders article entries with ArticleCard.",
+        "With saved viewMode 'list', rendering FeedPage after a remount keeps the List option active and renders article entries with ArticleListItem instead of ArticleCard.",
+        "With saved viewMode 'magazine', rendering FeedPage after a remount keeps the Magazine option active and renders article entries with ArticleMagazineItem instead of ArticleCard.",
+        "Starting from default Card view, selecting List sets the active selector to List and renders ArticleListItem; selecting Magazine sets the active selector to Magazine and renders ArticleMagazineItem; selecting Card returns the active selector to Card and renders ArticleCard.",
+        "After selecting List or Magazine from the default Card view and remounting FeedPage, the selected view remains active and the same article layout is rendered."
+      ],
+      "contract": [
+        "packages/frontend/src/pages/FeedPage.tsx",
+        "packages/frontend/src/stores/ui.store.ts",
+        "packages/frontend/src/components/articles/ArticleCard.tsx",
+        "packages/frontend/src/components/articles/ArticleList.tsx",
+        "packages/frontend/src/components/articles/ArticleListItem.tsx",
+        "packages/frontend/src/components/articles/ArticleMagazineItem.tsx",
+        "viewMode",
+        "'card'",
+        "'list'",
+        "'magazine'",
+        "Card",
+        "List",
+        "Magazine"
+      ],
+      "depends_on": []
+    }
+  ],
+  "questions": [],
+  "assumptions": [
+    "The existing view preference is read and written through packages/frontend/src/stores/ui.store.ts and consumed by packages/frontend/src/pages/FeedPage.tsx; only the fallback default changes.",
+    "The existing selector labels and options remain Card, List, and Magazine.",
+    "No backend route, database schema, API contract, or migration changes are needed."
+  ]
+}
