@@ -1,0 +1,29 @@
+{
+  "summary": "Change the web app's fallback feed article layout from List to Card, preserving any saved user preference and all existing view switching, with no backend changes.",
+  "features": [
+    {
+      "id": "f1",
+      "title": "Default feed view to Card",
+      "description": "Change existing behaviour in the frontend only: locate the existing initial/fallback article-view state used by the feed (candidate files from the repository listing are packages/frontend/src/stores/ui.store.ts, packages/frontend/src/pages/FeedPage.tsx, and packages/frontend/src/components/articles/ArticleList.tsx) and change its no-saved-preference default from List to Card. Make the existing view selector derive its active option from that same state so Card shows active by default. Preserve the existing persistence mechanism and switching to List or Magazine unchanged. Do not change the API, database schema, or backend behaviour.\n\n## Replaces earlier behaviour\nThis changes behaviour that was built earlier: The fallback default article view changes from List to Card when no saved preference exists.",
+      "acceptance_criteria": [
+        "With no saved view preference (fresh/empty persisted view state), opening the feed renders articles in Card view using ArticleCard (packages/frontend/src/components/articles/ArticleCard.tsx) and the view selector marks Card as active, not List.",
+        "With a previously saved List preference, reloading the feed still renders List view with List marked active in the view selector; with a previously saved Magazine preference, it still renders Magazine view with Magazine marked active.",
+        "From the Card default, selecting List switches the feed to List view with List active, selecting Magazine switches it to Magazine view with Magazine active, and selecting Card switches it back to Card view with Card active.",
+        "No files under packages/backend/ or packages/shared/ are changed and no API route, database schema, or migration is added or altered.",
+        "Replacement tests check the new behaviour this change asks for"
+      ],
+      "contract": [
+        "Card",
+        "List",
+        "Magazine",
+        "Card view as the fallback default when no saved preference exists"
+      ],
+      "depends_on": []
+    }
+  ],
+  "questions": [],
+  "assumptions": [
+    "The existing view state, its initializer, any persistence key, and the view selector are in the frontend; the planner/coder must confirm the exact state field and persistence mechanism in packages/frontend/src/stores/ui.store.ts, packages/frontend/src/pages/FeedPage.tsx, and/or packages/frontend/src/components/articles/ArticleList.tsx before changing only the fallback default.",
+    "If the app already saves a selected view, that existing mechanism is kept exactly as-is and only the fallback used when no preference is saved changes."
+  ]
+}
