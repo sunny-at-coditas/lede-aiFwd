@@ -1,6 +1,9 @@
 import { useUiStore, useAuthStore } from '../../stores/index.js';
 import { authApi } from '../../api/index.js';
 
+// View-mode toggles render in this order: Magazine, Card, List.
+const VIEW_MODE_ORDER = ['magazine', 'card', 'list'] as const;
+
 interface HeaderProps {
   onOpenSettings?: () => void;
   onOpenRules?: () => void;
@@ -47,7 +50,7 @@ export function Header({ onOpenSettings, onOpenRules, onOpenDigest, onOpenStats,
       <div className="flex items-center gap-1 md:gap-2">
         {/* View mode toggle — desktop only; on mobile it lives in the bottom-nav "More" sheet. */}
         <div className="hidden md:flex bg-surface-tertiary rounded p-0.5">
-          {(['magazine', 'card', 'list'] as const).map((mode) => (
+          {VIEW_MODE_ORDER.map((mode) => (
             <button
               key={mode}
               onClick={() => setViewMode(mode)}
