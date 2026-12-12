@@ -1,0 +1,14 @@
+{
+  "impact": {
+    "kind": "additive",
+    "reason": "The change only requests a new header toggle display order, and no existing test is shown to assert the old List, Card, Magazine order, so it is additive.",
+    "superseded_criteria": [],
+    "superseded_tests": [],
+    "replacement_feature": "",
+    "evidence": "",
+    "problem_quote": "",
+    "repo_evidence": []
+  },
+  "retired": [],
+  "sha": ""
+}

@@ -1,0 +1,1 @@
+- Reorder header view toggles to Magazine, Card, List: When `Header` is rendered, collecting the view-mode toggle labels in DOM order returns exactly `['Magazine', 'Card', 'List']`.

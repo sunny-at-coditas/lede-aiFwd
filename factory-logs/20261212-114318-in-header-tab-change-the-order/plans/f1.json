@@ -1,0 +1,36 @@
+{
+  "summary": "Reorder the existing Header view-mode toggles in packages/frontend/src/components/layout/Header.tsx from List, Card, Magazine to Magazine, Card, List without changing labels, icons, selection state, or click handlers. The companion update to packages/frontend/src/components/layout/Header.test.tsx will assert the new DOM order.",
+  "acceptance_criteria": [
+    "When `Header` is rendered, collecting the view-mode toggle labels in DOM order returns exactly `['Magazine', 'Card', 'List']`.",
+    "The existing header view-mode toggles retain the labels `Magazine`, `Card`, and `List` and their existing icons; only their rendered order changes.",
+    "Clicking each view-mode toggle still invokes the existing selection handler and updates the selected state exactly as before the reorder.",
+    "The change is limited to reordering the existing toggles in packages/frontend/src/components/layout/Header.tsx and updating assertions in packages/frontend/src/components/layout/Header.test.tsx; no backend or API behavior changes are introduced."
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "description": "In packages/frontend/src/components/layout/Header.tsx, reorder the existing header view-mode toggle elements so the rendered DOM order is Magazine, Card, List. Preserve the existing labels, icons, selection state, and click handlers for Header, Magazine, Card, and List. The companion assertion update belongs in packages/frontend/src/components/layout/Header.test.tsx and is written separately.",
+      "files": [
+        "packages/frontend/src/components/layout/Header.tsx"
+      ]
+    }
+  ],
+  "test_plan": [
+    "In packages/frontend/src/components/layout/Header.test.tsx, render `Header` and collect the view-mode toggle labels in DOM order, then assert the array equals `['Magazine', 'Card', 'List']`.",
+    "Assert the view-mode toggle group contains each of `Magazine`, `Card`, and `List` exactly once.",
+    "Verify existing selection-state and click-handler behavior continues to work after the reorder, for example by selecting a toggle and checking the active state or invoked handler."
+  ],
+  "assumptions": [
+    "The current rendered order in packages/frontend/src/components/layout/Header.tsx is List, Card, Magazine, and the implementation only moves the existing toggle elements/entries.",
+    "DOM order means the left-to-right order of the existing view-mode toggle controls within the header toggle group, excluding unrelated header controls.",
+    "No user-input validation, backend, API, or Potato authentication changes are relevant to this feature."
+  ],
+  "contract": [
+    "packages/frontend/src/components/layout/Header.tsx",
+    "packages/frontend/src/components/layout/Header.test.tsx",
+    "Header",
+    "Magazine",
+    "Card",
+    "List"
+  ]
+}

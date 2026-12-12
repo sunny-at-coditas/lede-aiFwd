@@ -1,0 +1,1 @@
+In header tab, Change the order of toggles from List, Card, Magazine to Magazine, Card, List

@@ -86,3 +86,13 @@ Example: connect Claude as an MCP client to browse feeds and build digests.
 ## License
 
 Released under the [MIT License](./LICENSE).
+
+<!-- factory:begin -->
+
+## Changes by the factory
+
+- Reorder header view toggles to Magazine, Card, List: When `Header` is rendered, collecting the view-mode toggle labels in DOM order returns exactly `['Magazine', 'Card', 'List']`.
+
+How these were built and tested: see [FACTORY.md](FACTORY.md).
+
+<!-- factory:end -->

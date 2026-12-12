@@ -1,0 +1,28 @@
+{
+  "summary": "Reorder the existing header view-mode toggles from List, Card, Magazine to Magazine, Card, List without changing their labels or behavior.",
+  "features": [
+    {
+      "id": "f1",
+      "title": "Reorder header view toggles to Magazine, Card, List",
+      "description": "Update the existing view-mode toggle group in packages/frontend/src/components/layout/Header.tsx so its rendered order changes from List, Card, Magazine to Magazine, Card, List. Preserve the existing labels, icons, selection state, and click handlers. Update packages/frontend/src/components/layout/Header.test.tsx to assert the new DOM order.",
+      "acceptance_criteria": [
+        "When `Header` is rendered, collecting the view-mode toggle labels in DOM order returns exactly `['Magazine', 'Card', 'List']`."
+      ],
+      "contract": [
+        "packages/frontend/src/components/layout/Header.tsx",
+        "packages/frontend/src/components/layout/Header.test.tsx",
+        "Header",
+        "Magazine",
+        "Card",
+        "List"
+      ],
+      "depends_on": []
+    }
+  ],
+  "questions": [],
+  "assumptions": [
+    "The requested order is the left-to-right DOM order of the existing header view-mode toggles.",
+    "The labels Magazine, Card, and List already exist; only their display order changes.",
+    "No backend or API changes are required."
+  ]
+}
