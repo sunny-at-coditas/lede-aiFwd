@@ -270,7 +270,9 @@ export function ArticleList() {
     );
   }
 
-  if (viewMode === 'card') {
+  // Card is the fallback default when no saved preference exists; List and
+  // Magazine are only rendered when explicitly selected/saved in the store.
+  if (viewMode !== 'list' && viewMode !== 'magazine') {
     return (
       <>
         {toolbar}
