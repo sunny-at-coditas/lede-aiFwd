@@ -54,7 +54,7 @@ export const useUiStore = create<UiState>()(
   persist(
     (set, get) => ({
       theme: 'light',
-      viewMode: 'list',
+      viewMode: 'card',
       sidebarOpen: true,
       selectedFeedId: null,
       selectedFolderId: null,

@@ -13,7 +13,7 @@ import { ArticleCard } from './ArticleCard.js';
 import { ArticleMagazineItem } from './ArticleMagazineItem.js';
 import { SwipeableRow } from './SwipeableRow.js';
 import { articlesApi, feedsApi } from '../../api/index.js';
-import type { ArticleWithState, PaginatedResult } from '@lede/shared';
+import type { ArticleWithState, PaginatedResult, ViewMode } from '@lede/shared';
 
 type InfinitePages = { pages: PaginatedResult<ArticleWithState>[]; pageParams: unknown[] };
 
@@ -42,9 +42,14 @@ function patchCachedReadState(qc: QueryClient, articleId: string, isRead: boolea
   );
 }
 
-export function ArticleList() {
+interface ArticleListProps {
+  viewMode?: ViewMode;
+}
+
+export function ArticleList({ viewMode: viewModeProp }: ArticleListProps = {}) {
   const qc = useQueryClient();
-  const { selectedFeedId, selectedFolderId, selectedTagId, selectedArticleId, selectArticle, focusedArticleIndex, viewMode, searchQuery, isSearching, showStarred, readFilter, setReadFilter } = useUiStore();
+  const { selectedFeedId, selectedFolderId, selectedTagId, selectedArticleId, selectArticle, focusedArticleIndex, viewMode: storeViewMode, searchQuery, isSearching, showStarred, readFilter, setReadFilter } = useUiStore();
+  const viewMode = viewModeProp ?? storeViewMode ?? 'card';
 
   // Feed-like views (News Feed aggregate, a specific feed, a folder, or a tag)
   // support the Unread / All toggle. Saved and search are excluded: saved
