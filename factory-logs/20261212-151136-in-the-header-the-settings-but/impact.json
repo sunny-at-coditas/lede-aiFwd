@@ -1,0 +1,14 @@
+{
+  "impact": {
+    "kind": "additive",
+    "reason": "Adding a hover tooltip/title to the Settings button introduces new behavior without replacing any existing behavior checked by tests.",
+    "superseded_criteria": [],
+    "superseded_tests": [],
+    "replacement_feature": "",
+    "evidence": "",
+    "problem_quote": "",
+    "repo_evidence": []
+  },
+  "retired": [],
+  "sha": ""
+}

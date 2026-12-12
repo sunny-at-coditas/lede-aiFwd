@@ -86,3 +86,13 @@ Example: connect Claude as an MCP client to browse feeds and build digests.
 ## License
 
 Released under the [MIT License](./LICENSE).
+
+<!-- factory:begin -->
+
+## Changes by the factory
+
+- Add Settings hover tooltip to header: Rendering `Header` with an `onOpenSettings` handler produces a Settings button whose `title` attribute is exactly `Settings`, so hovering it shows the tooltip t; Clicking the Settings button still invokes the supplied `onOpenSettings` handler.; The Reading Stats, Morning Briefing, and Rules buttons retain their existing tooltip strings exactly as `Reading Stats`, `Morning Briefing`, and `Rules` respect
+
+How these were built and tested: see [FACTORY.md](FACTORY.md).
+
+<!-- factory:end -->
