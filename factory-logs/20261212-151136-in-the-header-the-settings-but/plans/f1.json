@@ -1,0 +1,35 @@
+{
+  "summary": "Add a native hover tooltip to the existing Settings button in packages/frontend/src/components/layout/Header.tsx by setting title=\"Settings\", matching the adjacent header buttons. No other header control labels, handlers, ordering, or tooltips change.",
+  "acceptance_criteria": [
+    "Rendering Header with an onOpenSettings handler produces a Settings button whose title attribute is exactly \"Settings\".",
+    "Clicking the Settings button still invokes the supplied onOpenSettings handler.",
+    "The Reading Stats button retains its existing tooltip string exactly as \"Reading Stats\".",
+    "The Morning Briefing button retains its existing tooltip string exactly as \"Morning Briefing\".",
+    "The Rules button retains its existing tooltip string exactly as \"Rules\".",
+    "No other header control changes its label, click handler, ordering, or tooltip."
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "description": "In packages/frontend/src/components/layout/Header.tsx, locate the Settings button wired to onOpenSettings and add title=\"Settings\" alongside its existing label and handler. Do not change other header controls, their labels, handlers, ordering, or tooltips, including the exact existing strings for Reading Stats, Morning Briefing, and Rules.",
+      "files": [
+        "packages/frontend/src/components/layout/Header.tsx"
+      ]
+    }
+  ],
+  "test_plan": [
+    "Render Header with a mock onOpenSettings handler and assert the Settings button has title=\"Settings\" exactly.",
+    "Click the Settings button and assert the supplied onOpenSettings handler is invoked.",
+    "Assert the Reading Stats, Morning Briefing, and Rules buttons still have title values exactly \"Reading Stats\", \"Morning Briefing\", and \"Rules\"."
+  ],
+  "assumptions": [
+    "Based on the existing Header component, the adjacent Reading Stats, Morning Briefing, and Rules buttons use native HTML title attributes for tooltips, and the Settings button should follow the same pattern.",
+    "The Settings button can be targeted in tests by its accessible label, existing content, or handler wiring while adding title=\"Settings\"."
+  ],
+  "contract": [
+    "packages/frontend/src/components/layout/Header.tsx",
+    "title=\"Settings\"",
+    "Settings",
+    "onOpenSettings"
+  ]
+}

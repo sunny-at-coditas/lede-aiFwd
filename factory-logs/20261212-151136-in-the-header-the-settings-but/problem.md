@@ -1,0 +1,1 @@
+In the header, the Settings button shows no tooltip on hover, while the Reading Stats, Morning Briefing and Rules buttons next to it do. Give the Settings button a hover tooltip that reads Settings, the same way the other header buttons do. Nothing else in the header changes.
