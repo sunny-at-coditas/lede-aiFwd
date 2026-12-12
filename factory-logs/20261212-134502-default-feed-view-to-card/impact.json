@@ -1,0 +1,15 @@
+{
+  "impact": {
+    "kind": "modifies",
+    "reason": "The fallback default article view changes from List to Card when no saved preference exists.",
+    "superseded_criteria": [],
+    "superseded_tests": [],
+    "replacement_feature": "f1",
+    "evidence": "Change the default article layout in the web app from **List** view to **Card** view.",
+    "problem_quote": "",
+    "repo_evidence": []
+  },
+  "retired": [],
+  "sha": "",
+  "feature": "f1"
+}

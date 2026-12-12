@@ -86,3 +86,13 @@ Example: connect Claude as an MCP client to browse feeds and build digests.
 ## License
 
 Released under the [MIT License](./LICENSE).
+
+<!-- factory:begin -->
+
+## Changes by the factory
+
+- Default feed view to Card: With no saved view preference (fresh/empty persisted view state), opening the feed renders articles in Card view using ArticleCard (packages/frontend/src/compon; With a previously saved List preference, reloading the feed still renders List view with List marked active in the view selector; with a previously saved Magazi; From the Card default, selecting List switches the feed to List view with List active, selecting Magazine switches it to Magazine view with Magazine active, and
+
+How these were built and tested: see [FACTORY.md](FACTORY.md).
+
+<!-- factory:end -->
