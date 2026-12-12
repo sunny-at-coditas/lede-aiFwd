@@ -92,6 +92,7 @@ Released under the [MIT License](./LICENSE).
 ## Changes by the factory
 
 - Add Settings hover tooltip to header: Rendering `Header` with an `onOpenSettings` handler produces a Settings button whose `title` attribute is exactly `Settings`, so hovering it shows the tooltip t; Clicking the Settings button still invokes the supplied `onOpenSettings` handler.; The Reading Stats, Morning Briefing, and Rules buttons retain their existing tooltip strings exactly as `Reading Stats`, `Morning Briefing`, and `Rules` respect
+- Default feed view to Card: With no saved viewMode preference, rendering FeedPage sets the feed view mode to 'card', marks the Card option in the existing view selector as active, and rend; With saved viewMode 'list', rendering FeedPage after a remount keeps the List option active and renders article entries with ArticleListItem instead of ArticleC; With saved viewMode 'magazine', rendering FeedPage after a remount keeps the Magazine option active and renders article entries with ArticleMagazineItem instead
 
 How these were built and tested: see [FACTORY.md](FACTORY.md).
 

@@ -1,0 +1,14 @@
+{
+  "impact": {
+    "kind": "additive",
+    "reason": "The change alters the default view mode, but no existing test asserts the old List default, so it only adds new default behavior and a new test requirement.",
+    "superseded_criteria": [],
+    "superseded_tests": [],
+    "replacement_feature": "",
+    "evidence": "",
+    "problem_quote": "",
+    "repo_evidence": []
+  },
+  "retired": [],
+  "sha": ""
+}
